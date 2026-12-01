@@ -17,22 +17,9 @@
 
 ## Home `/`
 
-Existing `ProfessionalService` node stays. Two additions:
+Existing `ProfessionalService` node stays. One addition:
 
 **1. Expand `makesOffer`** from bare `{name}` entries into full `Service` nodes (see `/solutions` below).
-
-**2. New `Review` node** for the testimonial:
-
-```json
-{
-  "@type": "Review",
-  "reviewBody": "TEKGUYZ integrated our 3CX phones with Twilio and Zoho CRM to fully automate our text surveys and protect our customer experience. They also built a custom internal tool that tracks our team's offline project work perfectly without micro-management. Exceptional execution.",
-  "author": { "@type": "Person", "name": "Joe M." },
-  "itemReviewed": { "@type": "Organization", "name": "TEKGUYZ" }
-}
-```
-
-**No `reviewRating`** — there's no numeric score attached to this review. Do not invent one.
 
 ---
 

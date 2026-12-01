@@ -133,23 +133,6 @@ DESCRIPTION: Both are running right now. Open either one and use it yourself.
 
 *(AI Voice Receptionist, then Field Photo Reports. **Changed 2026-11-11** (founder): the Lead & Pipeline CRM never appears on Home, and the band never repeats the hero (Missed Call Follow-Up). Before that: AI Voice Receptionist, then Lead & Pipeline CRM. **Changed 2026-10-15**: the owner reordered the work list, and this band still shows its first two case studies. Field Photo Reports stays the hero. Earlier pair: Field Photo Reports, then AI Meeting Notes. **Changed 2026-09-04** — these are the first two of `caseStudies` in array order, which is what /work shows one click later; the pair had been left untouched when the lineup was rewritten, so the two pages disagreed about which builds lead. It also removes a third appearance of AI Voice Receptionist on this one page — it is already the hero poster and the violet fold card. Full set on /work.)*
 
-## Testimonial
-
-EYEBROW: WHAT CLIENTS SAY
-
-> TEKGUYZ integrated our 3CX phones with Twilio and Zoho CRM to fully automate our text surveys and protect our customer experience. They also built a custom internal tool that tracks our team's offline project work perfectly without micro-management. Exceptional execution.
-
-ATTRIBUTION: **Joe M.** · Verified Google review
-LINK: Read it on Google → `https://www.google.com/maps?cid=13204262572880001655`
-CONTEXT LINE: This is the work he's describing → /work/team-performance
-
-*(**Attribution link resolved 2026-08-10.** Verified that day as resolving to the
-TEKGUYZ profile. **Google offers no durable per-review permalink** — there is no
-URL that opens this specific review and keeps working — so the profile URL is the
-**stable substitute**, chosen deliberately rather than as a placeholder. Do not
-re-open this as a gap looking for a per-review link; there isn't one.
-**Solution line for the testimonial is Business Systems.**)*
-
 ## Process teaser
 
 EYEBROW: HOW WE WORK
@@ -859,13 +842,13 @@ DESCRIPTION: `What information TEKGUYZ collects through this website, why, and h
 - Titles under 60 characters, descriptions under 155.
 - Every non-home route emits `BreadcrumbList` JSON-LD (Home → [Page], or Home → Work → [Build]) through one shared helper — never hand-repeated.
 - `/work/[slug]` generates its own OG image with the build name, solution line, and that line's accent color.
-- Additional JSON-LD: `Service` per solution line, `Review` for the testimonial, `FAQPage` for the FAQ, `SoftwareApplication` per build.
+- Additional JSON-LD: `Service` per solution line, `FAQPage` for the FAQ, `SoftwareApplication` per build.
 
 ---
 
 # WRITING GAPS STILL OPEN
 
 1. ~~`[NEEDS REAL DATA]` on the Field Photo Reports outcome~~ **Closed 2026-08-13.** Resolved 2026-08-10 as "the marker stays" — no real number exists, so it is never filled and never rendered — and the scheduled reword (drop the "seeing" repetition, add a faster-billing outcome) **has now been written**, in `docs/COPY.md` and `content/work.ts` in the same commit. The marker is retired because the sentence stands on a qualitative outcome; **still no invented figure**. See the section itself.
-2. ~~GBP review permalink for the testimonial attribution link~~ **Resolved 2026-08-10.** `https://www.google.com/maps?cid=13204262572880001655`, verified that day. Google offers no durable per-review permalink; the profile URL is the stable substitute, by decision.
+2. ~~GBP review permalink for the testimonial attribution link~~ **Gone:** the founder dropped the testimonial (tekguyz/tekguyz-one#286).
 2b. ~~**The concierge footer disclaimer is now an open slot** (2026-08-10)~~ **Closed 2026-08-12: the disclaimer is deleted, not replaced.** Removed from the panel on the user's instruction. The slot no longer exists and is not to be re-drafted. See the Concierge microcopy section.
 3. ~~Confirm the Field Photo Reports switcher and the Bundle Builder test card~~ **Closed 2026-09-28 (#13).** The switcher is gone with the v1 build, and Bundle Builder is removed. The new Try it lines were checked against each app's live landing page that day.

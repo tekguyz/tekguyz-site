@@ -76,5 +76,4 @@ Only these. Anything else needs a live check or the founder.
 - Do not write: "Our expert engineers deliver cutting-edge AI infrastructure."
 - Do write "Live · checked 4 minutes ago" only when a real check happened.
 - Do not write a rating, a star count or a score. None exists.
-- Do put a customer's own words in quotation marks with a source a reader can check: a first name plus "Verified Google review".
 - The site's AI concierge is called AI, and the site says so. Never call it a person, and never "Ask a builder". It never states a price or a timeline.
