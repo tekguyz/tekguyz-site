@@ -43,13 +43,13 @@ import {
  * and change what the link assumed about them.
  *
  * Both anti-bot measures are invisible: the honeypot — named hp_confirm, NEVER
- * `website`, which is a real CRM column — and a minimum fill time.
+ * `website`, which is a real field — and a minimum fill time.
  */
 
 const schema = z.object({
   projectType: z.string().min(1, 'Pick the closest match'),
   // Shape as well as length. A 160-character block of scraped page prose used
-  // to pass as a name, because neither this schema nor the CRM checked for it.
+  // to pass as a name, because nothing checked its shape.
   name: personName,
   email: z.email('Please enter a valid email address'),
   company: z.string().optional(),
@@ -61,7 +61,7 @@ const schema = z.object({
    * Still required of a person, and still 10 characters — the server is looser
    * here on purpose (it accepts blank), because it also serves the concierge
    * and anything that bypasses this form. The boilerplate refusal is the half
-   * that has to hold on BOTH sides: the placeholder never reaches the CRM as
+   * that has to hold on BOTH sides: the placeholder never reaches the inbox as
    * content, and a human who somehow pasted the page copy in gets told so here
    * rather than having it silently stripped after they hit send.
    */
@@ -224,8 +224,8 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          {/* Honeypot. Deliberately NOT named `website` — that is a real CRM
-              column, and the collision silently dropped legitimate leads. */}
+          {/* Honeypot. Deliberately NOT named `website` — that is a real
+              field, and the collision silently dropped legitimate leads. */}
           <div aria-hidden className="absolute h-px w-px overflow-hidden opacity-0">
             <label htmlFor="hp_confirm">Leave this field empty</label>
             <input

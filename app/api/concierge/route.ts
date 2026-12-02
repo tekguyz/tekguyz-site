@@ -143,8 +143,7 @@ export async function POST(req: Request) {
       if (sent.success) {
         leadCaptured = true;
         // "Accepted", not "delivered". The shared action now returns as soon as
-        // it has validated and rate-limited, and does the CRM write and both
-        // emails in after() — so at this point delivery is guaranteed to be
+        // it has validated and rate-limited, and sends both emails in after() — so at this point delivery is guaranteed to be
         // ATTEMPTED and recorded either way, not observed to have finished.
         // Telling the model otherwise would put a claim in the visitor's face
         // that nothing here can actually stand behind.

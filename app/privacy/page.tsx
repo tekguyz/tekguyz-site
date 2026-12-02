@@ -13,7 +13,8 @@ export const metadata = buildMetadata({
 /**
  * Ships as written in COPY.md. Rewritten 2026-08-12 (Build Phase 3) to cover the
  * three data flows the previously-live text predated: the AI concierge (Gemini),
- * forwarding to TEKGUYZ's own CRM, and the optional phone field. Speed Insights
+ * forwarding to TEKGUYZ's own CRM (removed 2026-12-01, #103: leads now arrive
+ * by email only), and the optional phone field. Speed Insights
  * was live and undisclosed; it is now named alongside Web Analytics.
  *
  * Still needs real legal review before being treated as final — that has not
@@ -42,10 +43,6 @@ const SECTIONS: [string, string][] = [
   [
     'The AI Concierge',
     'If you use the chat assistant on this site, your conversation is sent to Google’s Gemini AI to generate a response. Anything you share there — including contact details — may be captured as an inquiry the same way a contact form submission would be.',
-  ],
-  [
-    'Our CRM',
-    'Inquiries submitted through the contact form or the concierge are forwarded to TEKGUYZ’s own customer relationship system, not only to an inbox, so our team can track and respond to them properly.',
   ],
   [
     'Booking a Call',
@@ -100,7 +97,7 @@ export default function PrivacyPage() {
       <section className="pt-16 pb-20 md:pt-20 md:pb-28">
         <div className="tg-container">
           <p className="label text-mute">
-            <span className="tabular">Last updated: November 16, 2026</span>
+            <span className="tabular">Last updated: December 1, 2026</span>
           </p>
 
           <p className="mt-10 max-w-[68ch] text-[length:var(--text-body)]">

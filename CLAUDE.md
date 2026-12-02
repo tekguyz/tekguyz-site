@@ -63,7 +63,7 @@ code are enough for most tasks.
 | Need | Read |
 | --- | --- |
 | **What is open right now** | `docs/KNOWN_GAPS.md` — open and deferred work, and what was permanently rejected |
-| An architecture or CRM-contract decision | `docs/CANONICAL.md` (highest authority) |
+| An architecture decision | `docs/CANONICAL.md` (highest authority) |
 | **An exact token value** — a colour, a duration, an easing, a radius, the type scale, the density scale | **`docs/TOKENS.md`. Small, read it whole, and quote it freely — 48 tokens are asserted against `app/globals.css` on every `prebuild`, so it cannot be silently wrong.** |
 | **Why** a value is what it is, or a component's mechanism | `docs/DESIGN.md` §-by-§, not whole |
 | Page copy, or a route's title/description | `docs/COPY.md` — the relevant page only |
@@ -91,7 +91,7 @@ optional when you are in that part of the tree.**
 
 - `.claude/rules/cascade.md` — cascade & reconciliation; the mechanism *is* the rule
 - `.claude/rules/components.md` — accents, marks, `LiveFrame`, banned motion, content model
-- `.claude/rules/lead-capture.md` — honeypot, validation, CRM signing, focus
+- `.claude/rules/lead-capture.md` — honeypot, validation, email delivery, focus
 - `.claude/rules/tooling.md` — build guards, lint, `audit-mobile`, `.vercelignore`
 
 ## Hard rules
@@ -110,7 +110,7 @@ apply to your case.
 - **One shared lead-capture action (`app/actions/contact.ts`)**, used by both the form and the concierge with a different `source`. Never a second implementation.
 - **Never add `physical_address` or the `social_*` fields to the contact form.**
 - **The concierge never states or estimates a price**, never commits to a timeline, and never prints a raw route path or internal label as visible text.
-- **Every CRM triage POST is signed, and the payload is serialized exactly once.** Never inline the `JSON.stringify` back into the `fetch` call — it 401s 100% of the time.
+- **A lead's record is the Resend email to the founder's inbox; nothing is sent to a CRM** (founder, 2026-11-28, #103). A failed email is still archived through `lib/lead-archive.ts`.
 - **No lamp ever fills a button** — a primary CTA is always the opposite ground (ink on paper, paper on ink). No 5th accent. Mapping lives only in `config/solutions.ts`.
 - **Banned motion:** parallax, gradient blobs, spinning shapes, marquees, particles, glassmorphism, cursor-followers, magnetic buttons, skeleton shimmer, smooth-scroll libraries. It rejects one aesthetic, not motion itself. Since Seam (2026-11-12): one moment per page, nothing else moves on its own.
 - **`scripts/audit-mobile.ts` does not run under Bun, ever.** Use `bun run audit:mobile <phase>`.
