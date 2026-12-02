@@ -4,7 +4,8 @@ import { buildCountWord } from '@/content/work';
 
 /**
  * The homepage fold's caption row, under the four Solution blocks: "See all …
- * builds", the Google review link and the location.
+ * builds" and the location. The Google review link left with the testimonial
+ * (tekguyz/tekguyz-one#286).
  *
  * Until 2026-11-21 it sat under four build rows (one build per Solution). The
  * founder removed them: right after the four Solution blocks they read as the
@@ -21,26 +22,9 @@ export function FoldLinks() {
         >
           See all {buildCountWord} builds
         </Link>
-        <div className="text-secondary flex flex-wrap items-center gap-x-[22px] gap-y-[10px] text-[length:var(--text-sm)] leading-[1.55] max-[766px]:flex-col max-[766px]:items-start">
-          <span>
-            A verified Google review.{' '}
-            <a
-              href={site.gbp}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-screen-ok="taps: a link inside a sentence, so tap-24 (24x24) is its tier"
-              className="tap-24 text-fg font-bold whitespace-nowrap underline decoration-2 underline-offset-[5px]"
-            >
-              Read it on Google &rarr;
-            </a>
-          </span>
-          <span
-            aria-hidden
-            className="h-1 w-1 flex-none rounded-full max-[766px]:hidden"
-            style={{ background: 'var(--tg-mute)' }}
-          />
-          <span>{site.locationLong}</span>
-        </div>
+        <span className="text-secondary text-[length:var(--text-sm)] leading-[1.55]">
+          {site.locationLong}
+        </span>
       </div>
     </div>
   );

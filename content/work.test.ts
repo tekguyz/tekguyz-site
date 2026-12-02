@@ -70,9 +70,8 @@ describe('work lineup', () => {
     expect(new Set(home).size).toBe(home.length);
   });
 
-  it('Home never shows the CRM, and every hero build has a 16:9 hero picture', () => {
-    const home = [...heroSlugs, ...featuredSlugs, ...footerSlugs];
-    expect(home).not.toContain('tekguyz-crm');
+  it('the CRM is off the site, and every hero build has a 16:9 hero picture', () => {
+    expect(getWork('tekguyz-crm')).toBeUndefined();
     expect(heroSlugs).toHaveLength(4);
     for (const slug of heroSlugs) expect(getWork(slug)?.heroPoster, slug).toBeTruthy();
   });
@@ -102,7 +101,7 @@ describe('work lineup', () => {
   });
 
   it('the build count word matches the entry count', () => {
-    expect(buildCountWord).toBe('13');
-    expect(work).toHaveLength(13);
+    expect(buildCountWord).toBe('12');
+    expect(work).toHaveLength(12);
   });
 });

@@ -18,7 +18,7 @@ The accent is the Solution's identity everywhere it appears: dot, tag, pull-quot
 - Tag labels are the name in capitals: SMART OPERATIONS, AI VOICE AGENTS, BUSINESS SYSTEMS, CUSTOM WEB APPS.
 - A build is tagged with the Solution it proves. Never tag it with two.
 - No prices, pilots or cadence appear in public copy.
-- The CRM is the founder's own tool, offered to a business that needs one. It is not a product sold on its own.
+- The founder's own CRM is not offered, pitched or shown. A CRM is built only when a client asks for one (2026-11-28).
 
 ## How we work
 

@@ -137,7 +137,7 @@ export function FooterDark() {
         >
           {/* 1024+: four columns of 3 tracks. 768–1023: two rows of two, each
               4 of 8 tracks. The old 3/2/3 split cannot hold a fourth column:
-              Solutions (136px), the longest Work label (`Lead & Pipeline CRM`)
+              Solutions (136px), the longest Work label (`Phone Receptionist`, 127px)
               and the email address (126px) each need 3 tracks, and 3+3+2+3 is
               11 of 8. Source order is Solutions, Work, Company, Get In Touch,
               so the rows read left to right in that order. The second row's
