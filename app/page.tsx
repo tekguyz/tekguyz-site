@@ -58,7 +58,7 @@ export default async function HomePage() {
 
       <LampFields />
 
-      {/* The fold's caption row: all builds, the Google review, the location.
+      {/* The fold's caption row: all builds and the location.
           The four build rows above it were removed 2026-11-21 (founder): they
           repeated the four Solution blocks. Its bottom and the band's top are
           one gap with the band's 2px rule in it, not two stacked paddings. */}

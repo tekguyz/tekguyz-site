@@ -50,7 +50,6 @@ const WORK = [
   'field-photo-reports',
   'ai-voice-receptionist',
   'ai-meeting-notes',
-  'tekguyz-crm',
   'missed-call-follow-up',
   'quote-to-paid',
   'no-show-rescue',

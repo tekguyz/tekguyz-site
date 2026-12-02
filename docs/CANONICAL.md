@@ -152,8 +152,8 @@ The eventual live-iframe embed (visitor opens the real app inline) remains the e
    **[amended 2026-09-04] Six of those eight slugs no longer exist, and the
    RULE this row records is unaffected — every entry still carries full
    narrative content, which is what was being asserted.** The lineup is now 4
-   case studies (`field-photo-reports`, `ai-meeting-notes`, `tekguyz-crm`,
-   `ai-voice-receptionist`) and 2 projects (`bundle-builder`,
+   case studies (`field-photo-reports`, `ai-meeting-notes`, `tekguyz-crm` —
+   removed 2026-12-01, #105 — and `ai-voice-receptionist`) and 2 projects (`bundle-builder`,
    `team-performance`). `ai-audio-file-insights` → `ai-meeting-notes` is the
    same product one full rewrite later; `bundle-builder` moved tier;
    `meeting-organizer`, `restaurant-menu` and `auto-detailer` were retired.

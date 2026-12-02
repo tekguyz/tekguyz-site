@@ -95,12 +95,11 @@ MEDIA: `missed-call-hero.webp` (1440×810, 16:9), the top of Missed Call Follow-
 "Eight live builds" claim is not written anywhere any more — the board below the
 hero *is* the live builds, one per solution line, with a measured status on
 each, and `See all six builds` is the link directly beneath them. *(2026-09-29,
-#13 pass 2: four cards again — Private Meetup App holds the teal slot. **Changed 2026-11-11:** Win-Back, No-Show Rescue, Quote to Paid, Field Photo Reports, one per line in stripe order. The CRM is off Home and the meetup app is off the site.)* The other two facts are now one muted
-caption line beside that link, in the site's standard trust-fact pattern (one
-`--text-sm` secondary row, 3px `muted-soft` mid-dots, stacked below 766px).
+#13 pass 2: four cards again — Private Meetup App holds the teal slot. **Changed 2026-11-11:** Win-Back, No-Show Rescue, Quote to Paid, Field Photo Reports, one per line in stripe order. The CRM is off Home and the meetup app is off the site.)* The one fact left is a muted caption
+line beside that link (one `--text-sm` secondary row). **Changed 2026-12-01
+(#105):** the Google review fact left with the testimonial (tekguyz/tekguyz-one#286).
 
 LINK: See all six builds — the label is derived from `work.length` in `components/fold-board.tsx`, never typed → /work
-FACT: A verified Google review. **Read it on Google →** (`site.gbp`)
 FACT: South Florida, remote nationwide (`site.locationLong`, read from
 `lib/site.ts` — never retyped here)
 
@@ -131,7 +130,7 @@ EYEBROW: OUR WORK
 HEADLINE: Two we're proud of.
 DESCRIPTION: Both are running right now. Open either one and use it yourself.
 
-*(AI Voice Receptionist, then Field Photo Reports. **Changed 2026-11-11** (founder): the Lead & Pipeline CRM never appears on Home, and the band never repeats the hero (Missed Call Follow-Up). Before that: AI Voice Receptionist, then Lead & Pipeline CRM. **Changed 2026-10-15**: the owner reordered the work list, and this band still shows its first two case studies. Field Photo Reports stays the hero. Earlier pair: Field Photo Reports, then AI Meeting Notes. **Changed 2026-09-04** — these are the first two of `caseStudies` in array order, which is what /work shows one click later; the pair had been left untouched when the lineup was rewritten, so the two pages disagreed about which builds lead. It also removes a third appearance of AI Voice Receptionist on this one page — it is already the hero poster and the violet fold card. Full set on /work.)*
+*(AI Voice Receptionist, then Field Photo Reports. **Changed 2026-11-11** (founder): the CRM came off Home (and off the site 2026-12-01, #105), and the band never repeats the hero (Missed Call Follow-Up). Before that: AI Voice Receptionist, then Lead & Pipeline CRM. **Changed 2026-10-15**: the owner reordered the work list, and this band still shows its first two case studies. Field Photo Reports stays the hero. Earlier pair: Field Photo Reports, then AI Meeting Notes. **Changed 2026-09-04** — these are the first two of `caseStudies` in array order, which is what /work shows one click later; the pair had been left untouched when the lineup was rewritten, so the two pages disagreed about which builds lead. It also removes a third appearance of AI Voice Receptionist on this one page — it is already the hero poster and the violet fold card. Full set on /work.)*
 
 ## Testimonial
 
@@ -237,7 +236,7 @@ We move you into one organized, private system where your clients and team log i
 - Automated invoicing
 - Integrations across the tools you already use
 
-RELATED WORK: Lead & Pipeline CRM, Quote to Paid, Team Performance *(Quote to Paid added 2026-11-10, #67. Field Photo Reports moved to Custom Web Apps 2026-11-11. Team Performance back with its rebuilt demo 2026-11-20, #91)*
+RELATED WORK: Quote to Paid, Team Performance *(Lead & Pipeline CRM removed 2026-12-01, #105: the CRM is off the site. Quote to Paid added 2026-11-10, #67. Field Photo Reports moved to Custom Web Apps 2026-11-11. Team Performance back with its rebuilt demo 2026-11-20, #91)*
 CTA: Talk about consolidating this → /contact?interest=business-systems
 
 METADATA — TITLE: `TEKGUYZ | Business Systems — One Private System, Not Five Tools`
@@ -280,10 +279,10 @@ document was the stale half.]*
 
 **Changed 2026-11-16 (founder's phone review, #80):** Cart Reminders took the Custom Web Apps lead card from Book Your Visit, and every card got shorter: the short name, the build's headline as its one line, a "Live" pill and the links. The summary, pull quote and Try it live on the build's own page. Field Photo Reports' short name is "Field Reports".
 
-**Changed 2026-11-20 (founder, #91):** 13 builds. A Solution filter on top (All, Smart Operations, AI Voice Agents, Business Systems, Custom Web Apps, each with its count; kept in the address as `?solution=`), then six featured cards two across with the picture beside the words, then the other seven small cards. A line under the filter says "N of 13 builds." while a filter is on.
+**Changed 2026-11-20 (founder, #91):** 13 builds. A Solution filter on top (All, Smart Operations, AI Voice Agents, Business Systems, Custom Web Apps, each with its count; kept in the address as `?solution=`), then six featured cards two across with the picture beside the words, then the other seven small cards. A line under the filter says "N of 13 builds." while a filter is on. **Changed 2026-12-01 (#105):** 12 builds, six small cards, "N of 12 builds.": the CRM is off the site.
 
 **Featured** *(6, two across from 1024px)* — Open any one and use it yourself. In order: AI Voice Receptionist (AI Voice Agents), Quote to Paid (Business Systems), Win-Back (Smart Operations), Cart Reminders (Custom Web Apps), Coffee Brand & Shop, Field Reports. The first four lead their Solution (fold board, footer).
-**More builds** *(7, a swipe row on phones, a grid from 640px)* — Same standard, every one live. In order: Book Your Visit, No-Show Rescue, Missed Call Follow-Up, Team Performance, AI Meeting Notes, Lead & Pipeline CRM, Everyday Helpers.
+**More builds** *(6, a swipe row on phones, a grid from 640px)* — Same standard, every one live. In order: Book Your Visit, No-Show Rescue, Missed Call Follow-Up, Team Performance, AI Meeting Notes, Everyday Helpers. *(Lead & Pipeline CRM removed 2026-12-01, #105: the founder no longer offers or shows it.)*
 
 Before 2026-11-20: **One for each Solution** *(4, stacked)* and **More builds** *(6)*.
 
@@ -399,42 +398,6 @@ Records system audio and the microphone in the browser, transcribes with the spe
 
 METADATA — TITLE: `TEKGUYZ | AI Meeting Notes & Transcription`
 DESCRIPTION: `An AI meeting notepad that records without sending a bot to the call, then writes summaries, takeaways, and action items you can trace back to the transcript.`
-
----
-
-## `/work/tekguyz-crm` — Lead & Pipeline CRM
-
-*Added 2026-09-04. **The product's public name is not "TEKGUYZ CRM" on this site** — the repo is named that, the page is not, because a client reading it should see a system they could have rather than an internal tool of ours. The slug keeps the repo name for wiring.*
-
-TAG: Business Systems
-HEADLINE: Track every lead from first enquiry to closed deal, in one pipeline.
-
-**THE CHALLENGE**
-Enquiries arrive by email, phone and form, and the businesses we found ourselves sit in a spreadsheet. The follow-up lives in someone's head, and nobody sees which leads went quiet.
-
-**THE APPROACH**
-We built the CRM we run TEKGUYZ on. The contact form on this site posts straight into it, so an enquiry becomes a lead with no re-typing. Businesses we research are imported as a file, into the same pipeline.
-
-*(Rewritten 2026-09-30. Outbound leads arrive as a researched file that is imported into the CRM by hand. **Never write "automatic" here, and never name the research tool** — the site names no tools or apps. The poster is the Reports view, which counts prospects; check it still matches these words before changing either.)*
-
-**THE OUTCOME**
-Every lead worth chasing is in one pipeline. A lead cannot go cold without showing it, and closed work records what it was worth.
-
-**PULL QUOTE**
-The contact form on this page posts into it. This is the system we run our own business on.
-
-**TRY IT**
-Open the demo. One click opens your own workspace with sample data, no sign-up. Add and change things: the agenda, the pipeline, a lead's timeline, the revenue report. Email, import and invites are off.
-
-*(Rewritten 2026-10-02, replacing the read-only promise. Since 2026-10-01 each visitor gets their own workspace and can write in it (tekguyz-crm#29); the read-only demo role is gone. Email, import and invites are off, so never invite a visitor to try them. Link is the bare origin `https://tekguyz-crm.vercel.app/`, the CRM's landing page. Its "Try the demo" button is the only thing that signs a visitor in. `/demo` only redirects there.)*
-
-**HOW IT'S BUILT**
-Multi-tenant Postgres with row-level security, signed lead capture, a lead-import path, AI spam triage, voice-memo transcription and a weekly revenue email. Each demo visitor gets a private sample workspace.
-
-> **Screenshot caveat, do not lose this.** `public/media/tekguyz-crm.webp` is the real product's real Today view, but the workspace shown is **Demo Workspace** and every figure on it — each lead's dollar value, the overdue counts — is **seeded verification data, not a client result.** No copy on this page may quote, echo, or round any of those numbers. If the page ever needs a figure, it does not get one.
-
-METADATA — TITLE: `TEKGUYZ | Lead & Pipeline CRM`
-DESCRIPTION: `A multi-tenant CRM fed by website enquiries and by researched lead lists, that flags follow-ups before they go cold and records what the pipeline was actually worth.`
 
 ---
 
@@ -822,7 +785,7 @@ TEKGUYZ ("we," "us") respects your privacy. This page explains what information 
 
 **Third-Party Services** — We use Resend to deliver contact form and concierge submissions to our inbox, Google (Gemini) to power the AI concierge, Upstash for the spam limit and the backup copy described below, Cal.com for booking calls, Google Analytics for the traffic counts described above, and Vercel to host this site. None of these services receive more information than described here.
 
-**Our Live Demos** — Our Work page links to live demos. Each one is a separate site on its own address, built on made-up businesses and sample data, and none needs a sign-up. Most keep nothing: in Missed Call Follow-Up, No-Show Rescue, Book Your Visit and Team Performance nothing leaves your browser, and in Quote to Paid, Win-Back, Cart Reminders and Coffee Brand & Shop no message is sent and no card is charged (Cart Reminders and Coffee Brand & Shop run a real Shopify store and Stripe in test mode). The AI Voice Receptionist asks for your microphone only when you call, keeps only the words, never your voice, and deletes them after 7 days. Field Photo Reports gives you your own copy with sample data and deletes it after 7 days. The Lead & Pipeline CRM gives you your own workspace of sample data, with email, import and invites switched off. AI Meeting Notes opens sample notes; recording a real meeting needs an account, and accounts are by invitation only. Each demo's own landing page says what it does before you start.
+**Our Live Demos** — Our Work page links to live demos. Each one is a separate site on its own address, built on made-up businesses and sample data, and none needs a sign-up. Most keep nothing: in Missed Call Follow-Up, No-Show Rescue, Book Your Visit and Team Performance nothing leaves your browser, and in Quote to Paid, Win-Back, Cart Reminders and Coffee Brand & Shop no message is sent and no card is charged (Cart Reminders and Coffee Brand & Shop run a real Shopify store and Stripe in test mode). The AI Voice Receptionist asks for your microphone only when you call, keeps only the words, never your voice, and deletes them after 7 days. Field Photo Reports gives you your own copy with sample data and deletes it after 7 days. AI Meeting Notes opens sample notes; recording a real meeting needs an account, and accounts are by invitation only. Each demo's own landing page says what it does before you start.
 
 **Data Retention** — We keep contact and concierge inquiries only as long as needed to respond to you and for reasonable business record-keeping afterward. If our system briefly fails to deliver your inquiry internally, a secure backup copy is kept in Upstash for up to 90 days so nothing gets lost, then it's automatically deleted.
 

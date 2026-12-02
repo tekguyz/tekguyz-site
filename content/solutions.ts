@@ -96,7 +96,7 @@ export const solutions: Solution[] = [
       'Automated invoicing',
       'Integrations across the tools you already use',
     ],
-    relatedWork: ['Lead & Pipeline CRM', 'Quote to Paid', 'Team Performance'],
+    relatedWork: ['Quote to Paid', 'Team Performance'],
     cta: { label: 'Talk about consolidating this', href: '/contact?interest=business-systems' },
     serviceDescription:
       'Secure client and team logins, private document portals, automated invoicing, and integrations across the tools you already use.',
