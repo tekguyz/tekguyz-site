@@ -109,9 +109,8 @@ The eventual live-iframe embed (visitor opens the real app inline) remains the e
 3. ~~**Proof line** — one sentence, no card: *Eight live builds. Open any of them right now.*~~ **Superseded twice; this row was stale until 2026-09-07.** The proof line became the three-fact proof strip on 2026-08-14, and the strip was cut on 2026-08-29. What ships now is the **fold build board** — four live builds with a measured status on each — plus one link, `See all six builds`, whose count is derived from `work.length` in `components/fold-board.tsx` and never typed. See `docs/COPY.md`, "The fold — build board caption". **A hard-typed build count does not belong in this document either**; the lineup has changed twice and a number here cannot be checked by anything.
 4. **Solutions** — four cards, accent dot, one-line hook, → `/solutions/[slug]`
 5. **Featured Work** — 2 case studies, alternating full-width rows, LiveFrame + pull-quote
-6. **Testimonial** — see §5
-7. **Process teaser** — 4 steps
-8. Signature stripe → Closing CTA → dark footer
+6. **Process teaser** — 4 steps
+7. Signature stripe → Closing CTA → dark footer
 
 **Cut:** the Projects Teaser. Two case studies followed by three more projects is portfolio stacked on portfolio before the visitor reaches Process or the ask. `/work` holds the archive.
 
@@ -124,14 +123,7 @@ The eventual live-iframe embed (visitor opens the real app inline) remains the e
 > back to the user as current blockers. Corrected below rather than deleted, so
 > the failure stays visible: **this section asserted state it had not measured.**
 
-1. ~~**The verified testimonial isn't on the site.**~~ **False — measured
-   2026-08-12.** It ships in `components/testimonial.tsx`, rendered on the
-   homepage (`app/page.tsx`) and on `/work/[slug]`, sourced from
-   `content/process.ts`, marked up as `Review` schema, attributed "Joe M. ·
-   Verified Google review" with a cross-link to the build being described. It has
-   been there since the master build. **What is actually open is its mobile
-   treatment** — it occupies ~500px of a 360px-wide viewport; that is a Phase 1
-   density item.
+1. ~~**The verified testimonial isn't on the site.**~~ **Gone:** the founder dropped the testimonial (tekguyz/tekguyz-one#286).
 2. ~~**No FAQ.**~~ **False — measured 2026-08-12.** `content/faq.ts` carries six
    items, verbatim from `docs/COPY.md`, rendered at the bottom of `/contact` and
    feeding the `FAQPage` JSON-LD from the *same strings* (SEO.md forbids a
@@ -272,7 +264,7 @@ Building on what's already live (canonicals, robots, sitemap, ProfessionalServic
 
 - **Per-page OG images** via `next/og` `ImageResponse` — each `/work/[slug]` gets its own card with name, solution line, accent color. Eight distinct link previews instead of one generic image. High impact for outbound, which is your actual lead channel.
 - **Every route exports full `openGraph` + `twitter` metadata**, mirroring Home's live pattern exactly. No route ships title/description only. `metadataBase` set once in root layout; pages never resolve image URLs independently.
-- **Expand JSON-LD:** `Service` per Solution line (the existing `makesOffer` block is the skeleton), `Review` for the testimonial, `FAQPage`, `BreadcrumbList` on every non-home route via one shared helper — not hand-repeated per page, `SoftwareApplication` per build.
+- **Expand JSON-LD:** `Service` per Solution line (the existing `makesOffer` block is the skeleton), `FAQPage`, `BreadcrumbList` on every non-home route via one shared helper — not hand-repeated per page, `SoftwareApplication` per build.
 - **Real `lastModified` in sitemap.ts**, sourced from content files — currently request-time `new Date()`, valid but a weak freshness signal.
 - **Delete the dead root-layout fallback description** (playbook §14 — never served, just noise).
 - **Keep multi-resolution `favicon.ico`** in `app/` — currently indexed, don't regress.
@@ -327,6 +319,5 @@ made deliberately *after* the export (Geist-only typography, the
 ## 10. Open decisions
 
 - **Verified live status** — **resolved: yes**, accepting that a broken demo shows publicly. Honest failure states beat a badge that lies, and you find out before a prospect does.
-- **Testimonial attribution** — **resolved.** "Joe M. · Verified Google review," with a link to the GBP listing. Third-party verifiability carries more weight than a full name would; also cross-linked from the Team Performance project page, since that's the build he's describing.
 - **Embed scope when you get there** — 4 case studies only, not all 8. Preserves the case-study/project distinction the design system deliberately protects.
 - **Cal.com scheduling** — **resolved 2026-10-03 (#33): shipped as a plain link, not an embed.** One quiet text link on `/contact` and an offer in the concierge; the form stays the page's only button. The owner decided to add it before the inbound measurement below. The text that follows is the record of why it waited, and its "natural home" guess is what was built. Was: open, deferred past launch on purpose. Reasoning: the current funnel problem is follow-up on warm leads, not booking friction, and the form already routes into the CRM where that follow-up happens. Adding a second, parallel conversion path before the first one is measured risks splitting the funnel and muddying which one actually works. Ship, watch real inbound for a few weeks, then decide — and if it goes in, the natural home is `/contact` as an alternative to the form ("prefer to just grab time?"), not a replacement for it, self-hosted or theme-overridden to match the token system rather than shipping Cal's default styling.

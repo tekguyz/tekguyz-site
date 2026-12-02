@@ -154,13 +154,7 @@ Currently entered in Pomelli's Business Details → Keywords field. Also the bas
 
 ## 11. Verified Testimonial
 
-*"TEKGUYZ integrated our 3CX phones with Twilio and Zoho CRM to fully automate our text surveys and protect our customer experience. They also built a custom internal tool that tracks our team's offline project work perfectly without micro-management. Exceptional execution."*
-
-**Attribution:** Joe M. · Verified Google review. No company name — he chose to stay anonymous on that. Attribute to the *source* ("Verified Google review," linked to the GBP listing) rather than leaning on the first name; third-party verifiability carries more weight than a partial name would.
-
-**This is a review of a specific build.** The 3CX/Twilio/Zoho integration and the offline-work tracker he describes are the **Team Performance & Automated Customer Feedback** project. It therefore appears twice on the rebuilt site: on the homepage after Featured Work, and cross-linked from that project's own detail page. Marked up as `Review` schema (see docs/SEO.md) — no `reviewRating`, since no numeric score exists.
-
-**Resolved 2026-08-10:** `https://www.google.com/maps?cid=13204262572880001655`. Google has no durable per-review permalink, so the profile URL is the stable substitute, by decision. See COPY.md.
+Removed. The founder dropped the testimonial (tekguyz/tekguyz-one#286). Do not add one back.
 
 ## 12. Media Asset Inventory
 
