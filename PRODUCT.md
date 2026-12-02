@@ -18,7 +18,7 @@ tekguyz.com, the front door of TEKGUYZ. It says in plain words what TEKGUYZ buil
 
 ## Positioning
 
-Every case study has a demo the visitor can try, and every enquiry goes straight into the CRM, so nobody retypes it and nothing gets lost.
+Every case study has a demo the visitor can try, and every enquiry reaches the founder's inbox, so nothing gets lost.
 
 ## Operating Context
 
@@ -44,4 +44,4 @@ The shipped demos and their case studies (`tekguyz-one/projects/`). Never invent
 
 - Plain words over jargon; explain AI by what it fixes.
 - Show the work, then ask for the enquiry.
-- Every way in (form, calendar, concierge) ends in the CRM.
+- Every way in (form, calendar, concierge) ends in the founder's inbox.

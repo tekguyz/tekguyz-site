@@ -109,7 +109,7 @@ const AUTHORED = '2026-08-05';
  * `meeting-organizer`), `bundle-builder` moved from case study to project, and
  * two entries added — `ai-meeting-notes` (which supersedes the retired
  * `ai-audio-file-insights`, the same product one full rewrite later) and
- * `tekguyz-crm`.
+ * the company's own CRM.
  *
  * 2026-09-28 (#13, pass 1): `field-photo-reports` moved to its v2 build with new
  * copy and poster, `ai-meeting-notes` got a new Try it line, and
@@ -122,14 +122,16 @@ const AUTHORED = '2026-08-05';
 /**
  * Date of the 2026-10-01 refresh: five posters re-captured, and the work list
  * reordered so the four builds with a one-click demo lead (Field Photo Reports,
- * AI Meeting Notes, Lead & Pipeline CRM, Private Meetup App), then the voice
+ * AI Meeting Notes, the CRM, Private Meetup App), then the voice
  * receptionist, then Team Performance.
  *
  * 2026-10-15: the owner reordered it again. The AI Voice Receptionist leads, as
- * the newest live demo. The Lead & Pipeline CRM is second, because its proof is
- * the strongest: it is the system TEKGUYZ runs on, and this site's contact form
- * posts into it. Then Field Photo Reports, AI Meeting Notes and the Private
- * Meetup App. Team Performance stays last, in its own project card.
+ * the newest live demo, then the CRM, Field Photo Reports, AI Meeting Notes
+ * and the Private Meetup App. Team Performance stays last, in its own project
+ * card.
+ *
+ * 2026-12-01 (tekguyz/tekguyz-site#105): the CRM came off the site. The founder
+ * no longer offers or shows it; a CRM is built only when a client asks.
  */
 const REFRESH_2026_10_01 = '2026-10-01';
 
@@ -174,53 +176,6 @@ export const work: WorkEntry[] = [
     title: 'TEKGUYZ | AI Voice Receptionist — Live Demo',
     description:
       'Talk to Luna, an AI Receptionist for a made-up AC repair shop, right in your browser. Watch her write down the job and book a time, then see the owner’s Call Notes.',
-  },
-  {
-    slug: 'tekguyz-crm',
-    kind: 'case-study',
-    name: 'Lead & Pipeline CRM',
-    shortName: 'Lead & Pipeline CRM',
-    tag: 'BUSINESS SYSTEMS',
-    solution: 'business-systems',
-    headline: 'Track every lead from first enquiry to closed deal, in one pipeline.',
-    // The bare origin is the CRM's landing page. Its "Try the demo" button is
-    // the only thing that signs a visitor in (DEMO-STANDARD). Verified
-    // 2026-10-02: the origin returns 200; `/demo` now just redirects to it.
-    // **Check it without `curl -L`** — following a redirect hides where it went.
-    url: 'https://tekguyz-crm.vercel.app/',
-    // The app's own `showcase/today-desktop-light.png` (retaken 2026-10-14
-    // after the redesign), 1440x900, webp at quality 85 (#80, 2026-11-16).
-    poster: '/media/tekguyz-crm.webp',
-    alt: 'Lead and pipeline CRM Today view for a demo workspace: Tasks Due, SLA Critical, High-Value and Starred leads, each with its stage, value and how overdue it is',
-    embeddable: false,
-    updatedAt: REFRESH_2026_10_01,
-    challenge:
-      'Enquiries arrive by email, phone and form, and the businesses we found ourselves sit in a spreadsheet. The follow-up lives in someone’s head, and nobody sees which leads went quiet.',
-    // BOTH DIRECTIONS ARE NAMED, in the copy below. The poster is the Today view
-    // (swapped from the Reports view on 2026-10-06, after the Today and
-    // Pipeline redesign, tekguyz-crm#47), so it no longer proves the outbound
-    // half by itself; the words carry that.
-    //
-    // Outbound is stated as it really works since 2026-09-30: researched leads
-    // arrive as a file and are imported by hand. NEVER write "automatic" here,
-    // and never name the research tool — the site names no tools or apps.
-    approach:
-      'We built the CRM we run TEKGUYZ on. The contact form on this site posts straight into it, so an enquiry becomes a lead with no re-typing. Businesses we research are imported as a file, into the same pipeline.',
-    outcome:
-      'Every lead worth chasing is in one pipeline. A lead cannot go cold without showing it, and closed work records what it was worth.',
-    pullQuote:
-      'The contact form on this page posts into it. This is the system we run our own business on.',
-    // Since 2026-10-01 each visitor gets their own workspace of sample data and
-    // can write in it (tekguyz-crm#29). The old read-only demo role is gone.
-    // Email, import and invites are off in the demo, per the CRM's own landing
-    // page, so never invite a visitor to try those.
-    tryIt:
-      'Open the demo. One click opens your own workspace with sample data, no sign-up. Add and change things: the agenda, the pipeline, a lead’s timeline, the revenue report. Email, import and invites are off.',
-    howItsBuilt:
-      'Multi-tenant Postgres with row-level security, signed lead capture, a lead-import path, AI spam triage, voice-memo transcription and a weekly revenue email. Each demo visitor gets a private sample workspace.',
-    title: 'TEKGUYZ | Lead & Pipeline CRM',
-    description:
-      'A multi-tenant CRM fed by website enquiries and by researched lead lists, that flags follow-ups before they go cold and records what the pipeline was actually worth.',
   },
   {
     slug: 'field-photo-reports',
@@ -670,7 +625,6 @@ export const smallSlugs = [
   'missed-call-follow-up',
   'team-performance',
   'ai-meeting-notes',
-  'tekguyz-crm',
   'everyday-helpers',
 ] as const;
 
@@ -697,8 +651,7 @@ export const heroBuilds = bySlugs(heroSlugs);
 /**
  * The home band, "Two we're proud of". No build appears twice on Home (#80):
  * it never repeats the hero. Since 2026-11-21 the fold's four build rows are
- * gone, so this band is Home's one look at the work (/work has the rest). The
- * Lead & Pipeline CRM never appears on Home.
+ * gone, so this band is Home's one look at the work (/work has the rest).
  */
 export const featuredSlugs = ['field-photo-reports', 'ai-meeting-notes'] as const;
 export const featured = featuredSlugs
@@ -707,7 +660,7 @@ export const featured = featuredSlugs
 
 /**
  * The footer's Work column, shown on every page including Home: the four
- * builds that lead their Solution on /work. Never the CRM (it is off Home).
+ * builds that lead their Solution on /work.
  */
 export const footerSlugs = leadSlugs;
 

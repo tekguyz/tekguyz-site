@@ -66,10 +66,6 @@ to the user as current state. Assert nothing you have not just measured.
   (used in the home hero since 2026-10-02), the other phone pictures and the
   extra desktop pictures. They wait on the gallery (#11). Only files the site
   uses are in the repo; the source folder is outside git. 2026-10-01.
-- ⬜ **The CRM poster is demo data.** `tekguyz-crm.webp` is the real product's
-  Reports view, but the figures are seeded demo data, not a client result. It
-  satisfies PLAYBOOK §12 and licenses **no number** in copy. The 2026-10-01
-  capture (`reports-desktop-light`) is the same kind of picture. 2026-09-07.
 
 ### Links and copy
 
