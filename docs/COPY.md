@@ -703,7 +703,7 @@ SUCCESS: Message sent — thank you for taking the time to walk us through this.
 *(Rendered as the existing two-part success state: "Message sent" as the bolded status line beside the success dot, the remainder as the body paragraph beneath it. The em dash is that split.)*
 ERROR: Something didn't go through. Try again, or email us directly at hello@tekguyz.com.
 
-*(Honeypot + minimum-fill-time retained, both invisible. Delivers to contact@tekguyz.com and the CRM triage endpoint via the shared action.)*
+*(Honeypot + minimum-fill-time retained, both invisible. Delivers to contact@tekguyz.com by email via the shared action; since 2026-12-01 (#103) nothing goes to the CRM.)*
 
 ## Concierge microcopy
 
@@ -802,19 +802,17 @@ hello@tekguyz.com · Mon–Fri, 9am–5pm · South Florida
 
 # PAGE: Privacy `/privacy`
 
-*Updated 2026-11-16 (#81, **drafted**): Booking a Call (Cal.com), Spam and Abuse Protection (Upstash, IP rate limit), Our Live Demos (each sentence checked against that demo's live landing page the same day), and Upstash named in Third-Party Services and Data Retention. Rewritten 2026-08-12 (Build Phase 3), replacing the text that was live through July. Update the LAST UPDATED date if anything changes. **Still needs real legal review before being treated as final** — that has not changed.*
+*Updated 2026-12-01 (#103): the Our CRM section removed, since leads arrive by email only. Updated 2026-11-16 (#81, **drafted**): Booking a Call (Cal.com), Spam and Abuse Protection (Upstash, IP rate limit), Our Live Demos (each sentence checked against that demo's live landing page the same day), and Upstash named in Third-Party Services and Data Retention. Rewritten 2026-08-12 (Build Phase 3), replacing the text that was live through July. Update the LAST UPDATED date if anything changes. **Still needs real legal review before being treated as final** — that has not changed.*
 
 EYEBROW: LEGAL
 HEADLINE: Privacy Policy
-LAST UPDATED: November 16, 2026
+LAST UPDATED: December 1, 2026
 
 TEKGUYZ ("we," "us") respects your privacy. This page explains what information we collect through this website, why, and how you can reach us about it.
 
 **Information We Collect** — If you use our contact form or talk with our AI concierge, we collect the name, email address, phone number (optional), company (optional), area of interest, estimated budget (optional), and project details you provide. We use this only to respond to your inquiry — we don't sell it, rent it, or share it with third parties for marketing purposes.
 
 **The AI Concierge** — If you use the chat assistant on this site, your conversation is sent to Google's Gemini AI to generate a response. Anything you share there — including contact details — may be captured as an inquiry the same way a contact form submission would be.
-
-**Our CRM** — Inquiries submitted through the contact form or the concierge are forwarded to TEKGUYZ's own customer relationship system, not only to an inbox, so our team can track and respond to them properly.
 
 **Booking a Call** — The free first conversation is booked on Cal.com. When you pick a time there, Cal.com collects the name, email and any notes you give it, under its own privacy policy, and sends the booking to us.
 
@@ -840,7 +838,7 @@ DESCRIPTION: `What information TEKGUYZ collects through this website, why, and h
 > **What changed vs. the previously-live version** (all three gaps this section used to flag as open are now closed):
 > 1. **Phone number** added to "Information We Collect".
 > 2. **The AI Concierge** — new section, Gemini disclosure.
-> 3. **Our CRM** — new section, forwarding disclosure.
+> 3. **Our CRM** — new section, forwarding disclosure. *(Removed 2026-12-01, #103: leads no longer go to the CRM.)*
 > 4. **Website Analytics** renamed **Website Analytics & Performance Monitoring**, now covering Speed Insights, which was live in `app/layout.tsx` and undisclosed.
 > 5. **Third-Party Services** now lists Google/Gemini.
 > 6. **Data Retention** states the 90-day backup path explicitly. That sentence describes `lib/lead-archive.ts` — written only when internal delivery fails, `TTL_SECONDS` = 90 days. Change either and this sentence stops being true.

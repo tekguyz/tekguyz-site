@@ -1,6 +1,5 @@
 'use server';
 
-import { createHmac } from 'node:crypto';
 import { Resend } from 'resend';
 import { z } from 'zod';
 import { after } from 'next/server';
@@ -19,53 +18,26 @@ import {
  * THE shared lead-capture action. Called by the contact form AND the concierge
  * with a different `source`. There is never a second implementation.
  *
- * Ported from the live site's app/actions/contact.ts. Changes, all required by
- * CANONICAL §7's confirmed CRM contract:
+ * THE EMAIL IS THE RECORD (founder, 2026-11-28, #103). A lead reaches TEKGUYZ as
+ * one Resend email to `site.formDeliveryEmail`, and the sender gets a
+ * confirmation. It is posted nowhere else: the CRM webhook this action used to
+ * call is gone, along with CRM_TRIAGE_ENDPOINT and CRM_SIGNING_SECRET.
  *
- *  1. HONEYPOT RENAMED `website` -> `hp_confirm`. The CRM's real optional column
- *     is also called `website`, so the old naming meant a legitimate lead typing
- *     their actual business URL into a visible Website field collided with the
- *     honeypot key and was SILENTLY DROPPED as a suspected bot — no error shown
- *     to them, nothing logged. The rename and the new visible field land in this
- *     same change; doing either alone reintroduces the bug.
- *  2. `phone` and `website` added as real optional fields, wired to the CRM.
- *  3. A confirmation email now goes to the submitter. Previously only the
- *     internal inbox was notified and the person who wrote in heard nothing.
+ * Kept from the earlier design, each for a reason that still holds:
  *
- * Kept as-is: Zod validation, the minimum-fill-time check, the silent bot
- * accept, and parallel dispatch via Promise.allSettled.
- *
- * ---------------------------------------------------------------------------
- * WHAT THE VISITOR WAITS FOR, AND WHAT THEY DON'T (2026-08-11)
- *
- * Measured against production: 7.36s to return, with every dependency awaited.
- * Most of that is the CRM endpoint, which takes 2–5s because it awaits its own
- * Gemini spam-shield call and its own Resend send before responding. None of
- * that gets faster from this side, so none of it is waited on from this side.
- *
- * The action now returns as soon as validation and the rate limit have run, and
- * the CRM write plus both emails happen in `after()`. Two rules fall out of
- * that, and both are load-bearing:
- *
- *  1. THE RESULT DEPENDS ON VALIDATION AND THE RATE LIMIT ONLY. It previously
- *     returned { success: false } whenever the internal notification errored —
- *     even when the CRM write had already succeeded. That inverts the priority:
- *     the CRM row IS the lead, email is a notification about it. And because
- *     the CRM upserts BY EMAIL, a visitor told to try again does not create a
- *     duplicate — they OVERWRITE their own captured enquiry with a second,
- *     usually shorter attempt. Failing on a notification failure was destroying
- *     the very thing it was reporting on.
- *
- *  2. EVERY FAILURE INSIDE after() IS RECORDED TWICE. The visitor is already
+ *  1. HONEYPOT IS `hp_confirm`, NEVER `website`. `website` is a real visible
+ *     field, and a honeypot sharing its key silently dropped real leads as bots.
+ *  2. THE RESULT DEPENDS ON VALIDATION AND THE RATE LIMIT ONLY. The action
+ *     returns as soon as those pass, and both emails are sent in `after()`, so
+ *     the visitor never waits on Resend and is never told to retry over a send
+ *     that failed after the fact.
+ *  3. EVERY FAILURE INSIDE after() IS RECORDED TWICE. The visitor is already
  *     gone by then, so an unlogged failure is a lead that exists nowhere. Each
  *     one emits a greppable marker carrying the submitter's email and an ISO
- *     timestamp, AND persists the full payload to Upstash (lib/lead-archive).
+ *     timestamp, AND persists the whole lead to Upstash (lib/lead-archive), to
+ *     be replayed by hand. Pinned by app/actions/contact.test.ts.
  *
- * The CRM write fires EXACTLY ONCE and is never retried, for the upsert reason
- * above: a retry from stale data can overwrite a row a later submission fixed.
- * There is no queue and no job runner — after() plus one Upstash write is the
- * whole mechanism.
- * ---------------------------------------------------------------------------
+ * No retry and no queue: after() plus one Upstash write is the whole mechanism.
  */
 
 /**
@@ -92,20 +64,19 @@ function resend(): Resend {
 
 const contactSchema = z.object({
   /**
-   * Shape-checked, not just length-checked. The CRM enforces nothing on
-   * client_name, which is how 160 characters of scraped page prose became a
-   * lead's name. Rule in lib/validation.ts, shared with the client schema.
+   * Shape-checked, not just length-checked. Length alone is how 160
+   * characters of scraped page prose once became a lead's name. Rule in lib/validation.ts, shared with the client schema.
    */
   name: personName,
   email: z.email('Please enter a valid email address'),
   company: z.string().optional(),
   /**
    * Optional means "may be blank", not "unchecked when present". Both of these
-   * previously accepted any string, so garbage reached the CRM as a real value.
+   * previously accepted any string, so garbage reached the inbox as a real value.
    * Rules live in lib/validation.ts so this and the client schema can't drift.
    */
   phone: optionalPhone,
-  /** The lead's own business site — a REAL CRM column, not the honeypot. */
+  /** The lead's own business site — a REAL field, not the honeypot. */
   website: optionalWebsite,
   projectType: z.string().min(1, 'Please select a project type'),
   budget: z.string().optional(),
@@ -115,8 +86,8 @@ const contactSchema = z.object({
    *
    * Incoming copy is run through stripUiCopy first, so a message that was
    * nothing but scraped page prose arrives blank. Blank must then be ACCEPTED
-   * and omitted from the CRM payload, not rejected: message is optional to the
-   * CRM, and the alternative is telling a visitor their submission failed over
+   * and left out of the lead record, not rejected: message is optional, and the
+   * alternative is telling a visitor their submission failed over
    * a field they never filled in. The client still asks a real person for at
    * least 10 characters, so this looseness is only ever reached by a caller
    * that bypassed the form.
@@ -128,7 +99,7 @@ const contactSchema = z.object({
       message: 'Message must be at least 10 characters',
     }),
   /**
-   * Honeypot. Deliberately not a real CRM field name.
+   * Honeypot. Deliberately not a real field name.
    *
    * NOT `.max(0)`. The ported code declared it that way, which meant a filled
    * honeypot failed schema parsing and returned "Invalid fields" — so the
@@ -225,15 +196,11 @@ interface LeadFields {
 }
 
 /**
- * The CRM payload, built once and shared by the write and the failure record —
- * so what gets archived on failure is literally what would have been sent, not
- * a second construction of it that could drift.
- *
- * Blank optional fields are OMITTED rather than sent empty. Under upsert-by-
- * email an empty string is a value: it would overwrite a phone number the CRM
- * already had with nothing.
+ * The lead as one flat record, built once and archived as-is when an email
+ * fails, so what a human replays by hand is literally what was submitted.
+ * Blank optional fields are left out. Budget rides along in the message.
  */
-function crmPayload(lead: LeadFields, source: string): Record<string, string> {
+function leadRecord(lead: LeadFields, source: string): Record<string, string> {
   const message = lead.message?.trim() ?? '';
   const withBudget = lead.budget
     ? message
@@ -241,21 +208,18 @@ function crmPayload(lead: LeadFields, source: string): Record<string, string> {
       : `Budget: ${lead.budget}`
     : message;
 
-  const payload: Record<string, string> = {
-    // Confirmed CRM contract. client_name and email are the only required
-    // fields; everything else is optional.
+  const record: Record<string, string> = {
     client_name: lead.name,
     email: lead.email,
     service_category: lead.projectType,
     // Server-set, never a user-facing field.
     lead_source: source,
   };
-  if (lead.company?.trim()) payload.company = lead.company.trim();
-  if (lead.phone?.trim()) payload.phone = lead.phone.trim();
-  if (lead.website?.trim()) payload.website = lead.website.trim();
-  // The CRM has no budget column, so it rides along in the message.
-  if (withBudget) payload.message = withBudget;
-  return payload;
+  if (lead.company?.trim()) record.company = lead.company.trim();
+  if (lead.phone?.trim()) record.phone = lead.phone.trim();
+  if (lead.website?.trim()) record.website = lead.website.trim();
+  if (withBudget) record.message = withBudget;
+  return record;
 }
 
 /** One place to record a post-response failure, so neither channel can be forgotten. */
@@ -279,125 +243,10 @@ async function recordFailure(
  * which is the one outcome this whole path exists to prevent.
  */
 async function deliver(lead: LeadFields, source: string): Promise<void> {
-  const payload = crmPayload(lead, source);
-  // The CRM write and the emails are independent, and each records its own
-  // failure. They are kicked off together and settled together — the two Resend
-  // sends run in parallel with each other inside sendEmails.
-  await Promise.all([sendToCrm(lead, source, payload), sendEmails(lead, source, payload)]);
+  await sendEmails(lead, source, leadRecord(lead, source));
 }
 
-/** The lead itself. One request, no retry — see the upsert note at the top. */
-async function sendToCrm(
-  lead: LeadFields,
-  source: string,
-  payload: Record<string, string>,
-): Promise<void> {
-  const crmEndpoint = process.env.CRM_TRIAGE_ENDPOINT;
-  if (!crmEndpoint) {
-    await recordFailure('crm', lead, source, payload, 'CRM_TRIAGE_ENDPOINT is not set');
-    return;
-  }
-
-  /**
-   * Read here, never at module scope, for the same reason as the Resend client
-   * above: a build must pass with no secrets present.
-   */
-  const signingSecret = process.env.CRM_SIGNING_SECRET;
-  if (!signingSecret) {
-    await recordFailure('crm', lead, source, payload, 'CRM_SIGNING_SECRET is not set');
-    return;
-  }
-
-  /**
-   * SERIALIZED ONCE. This exact string is both what gets signed and what gets
-   * sent, and those must be the same bytes — the CRM verifies the HMAC against
-   * the raw request body it receives, before it parses anything.
-   *
-   * Building the object, signing JSON.stringify(obj), then handing `obj` to a
-   * client that serializes it a second time is the standard way this breaks:
-   * two serializations of the same value are not guaranteed byte-identical
-   * (key order, whitespace, unicode escaping), and the mismatch fails 100% of
-   * the time with a 401 rather than intermittently. Do not inline this back
-   * into the fetch call.
-   *
-   * TIMESTAMPED SINCE 2026-09-14 (hard cutover — the CRM no longer accepts a
-   * body-only signature). The HMAC covers `${timestamp}.${body}`, and the same
-   * timestamp travels in X-TekGuyz-Timestamp. Unix SECONDS, plain digits: a
-   * milliseconds value is refused. The CRM rejects a timestamp more than five
-   * minutes from its clock and any signature it has already seen, so this is
-   * computed per request and never reused — a retry must re-sign, not resend.
-   * The spec is `src/lib/webhooks/signature.ts` in the CRM repo.
-   */
-  const body = JSON.stringify(payload);
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-  const signature = createHmac('sha256', signingSecret)
-    .update(`${timestamp}.`, 'utf8')
-    .update(body, 'utf8')
-    .digest('hex');
-
-  try {
-    /**
-     * The timeout is 20s against a measured 2–5s endpoint: generous enough that
-     * it is never hit in normal operation, present so a hung socket cannot pin
-     * the function open for its whole duration.
-     */
-    const response = await fetch(crmEndpoint, {
-      method: 'POST',
-      /**
-       * The signature header is what authenticates this request (2026-08-18).
-       * The CRM endpoint URL now carries only the organization id, which grants
-       * nothing on its own — possession of the URL is no longer credential.
-       *
-       * This used to read "Content-Type only. The CRM's CORS allows no other
-       * header, and a custom one fails preflight." That was wrong, and it was
-       * the reason a custom header looked impossible: CORS and preflight are
-       * BROWSER mechanisms. This is a server-side fetch from a Server Action —
-       * no origin, no preflight, no CORS involvement of any kind. The CRM's
-       * allowed-origin list has never applied to this call.
-       */
-      headers: {
-        'Content-Type': 'application/json',
-        'X-TekGuyz-Signature': signature,
-        'X-TekGuyz-Timestamp': timestamp,
-      },
-      body,
-      signal: AbortSignal.timeout(20_000),
-    });
-
-    if (!response.ok) {
-      // 401 means the endpoint URL's org id or the signing secret is wrong —
-      // most likely the secret was rotated in the CRM and not updated here —
-      // or this server's clock is more than five minutes off. 429
-      // is per-organization rather than per-IP, so the status is worth keeping.
-      await recordFailure(
-        'crm',
-        lead,
-        source,
-        payload,
-        `HTTP ${response.status}${
-          response.status === 429
-            ? ` (retry-after ${response.headers.get('retry-after') ?? 'unset'})`
-            : ''
-        }`,
-      );
-      return;
-    }
-
-    // Log the leadId, so a submission can be traced from this line to a CRM row
-    // without opening the CRM.
-    const leadId = await response
-      .json()
-      .then((body: { leadId?: string }) => body?.leadId ?? 'unreported')
-      .catch(() => 'unparseable');
-    console.info(
-      `[contact] CRM accepted leadId=${leadId} email=${lead.email} source="${source}" at=${new Date().toISOString()}`,
-    );
-  } catch (error) {
-    await recordFailure('crm', lead, source, payload, error);
-  }
-}
-
-/** Notification and confirmation. Both are ABOUT the lead, never the lead itself. */
+/** Notification (the lead's record) and confirmation (to the sender). */
 async function sendEmails(
   lead: LeadFields,
   source: string,

@@ -5,9 +5,8 @@ import { Redis } from '@upstash/redis';
  * succeeded.
  *
  * The contact action now returns as soon as validation and the rate limit pass,
- * and does the CRM write and both emails inside `after()`. That is the right
- * trade — the CRM endpoint takes 2–5s and the visitor should not wait on it —
- * but it moves every dependency failure to a place the user will never see. So
+ * and sends both emails inside `after()`. That is the right trade — the
+ * visitor should not wait on Resend — but it moves every dependency failure to a place the user will never see. So
  * a failure has to land somewhere a human can read it later, or a lead exists
  * with no record anywhere.
  *
@@ -17,9 +16,8 @@ import { Redis } from '@upstash/redis';
  *  2. This: the full payload in Upstash, which is already wired for rate
  *     limiting and needs no new infrastructure.
  *
- * Deliberately NOT a queue or a retry system. The CRM upserts BY EMAIL, so a
- * retry from stale data can overwrite a row that a later submission already
- * corrected. A record a human replays by hand is the safe shape here.
+ * Deliberately NOT a queue or a retry system: the notification email is the
+ * lead's only record (#103), so a failed one is replayed by a human from here.
  */
 
 /** Same credentials the rate limiter reads — Vercel KV or Upstash, either naming. */
@@ -55,14 +53,14 @@ const TTL_SECONDS = 60 * 60 * 24 * 90;
 const INDEX_KEY = 'tg:lead:fail:index';
 const INDEX_MAX = 500;
 
-export type LeadFailureStage = 'crm' | 'notify' | 'confirm';
+export type LeadFailureStage = 'notify' | 'confirm';
 
 export interface LeadFailureRecord {
   stage: LeadFailureStage;
   at: string;
   source: string;
   email: string;
-  /** The exact payload that would have reached the CRM, so it can be replayed by hand. */
+  /** The whole lead as submitted, so it can be replayed by hand. */
   payload: unknown;
   error: string;
 }

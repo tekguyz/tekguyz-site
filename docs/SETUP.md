@@ -38,19 +38,10 @@ scripts/      generate-icons.ts
 
 ## Things that will bite you
 
-- **The honeypot is `hp_confirm`, never `website`.** `website` is a real CRM
-  column; naming the honeypot the same thing silently drops legitimate leads as
-  suspected bots, with nothing shown to them and nothing logged.
-- **Every CRM triage POST must be signed** (2026-08-18). `CRM_TRIAGE_ENDPOINT`
-  now ends in the plain organization id and is not a credential;
-  `CRM_SIGNING_SECRET` is. `sendToCrm` serializes the payload **once** and signs
-  that exact string — signing a re-serialized copy 401s every request. Since
-  2026-09-14 the HMAC covers `${timestamp}.${body}`, with the Unix-seconds
-  timestamp sent as `X-TekGuyz-Timestamp`; the CRM refuses a stale (over 5
-  minutes), replayed or body-only signature. Rotating
-  the secret in the CRM takes effect immediately, so update Vercel first.
-  CORS is not involved: this is a server-side fetch, so there is no origin and
-  no preflight. The CRM's allowed-origin list has never applied to it.
+- **The honeypot is `hp_confirm`, never `website`.** `website` is a real
+  field on the form; naming the honeypot the same thing silently drops
+  legitimate leads as suspected bots, with nothing shown to them and nothing
+  logged.
 - **Accent colors come from `config/solutions.ts` only.** The single documented
   exception is the home ink band, which sets literal values via `.ink-band` in
   `globals.css` because it is dark in both themes.

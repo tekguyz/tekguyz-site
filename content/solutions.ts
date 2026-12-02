@@ -139,7 +139,7 @@ export function getSolution(slug: string): Solution | undefined {
 
 /**
  * The contact form's step 1 menu (COPY.md step 1). `value` is what is saved and
- * sent to the CRM and keys `detailsPlaceholder`, so it never changes with the
+ * sent in the lead email and keys `detailsPlaceholder`, so it never changes with the
  * wording. `label` is only what the visitor reads: plain words for the problem,
  * not our Solution names (#40).
  */

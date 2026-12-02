@@ -4,7 +4,7 @@
  * Two jobs, both against a running production build:
  *   1. Screenshot every route in light and dark, desktop and mobile.
  *   2. Submit the real contact form through the real UI, so the server action,
- *      Resend, the CRM webhook and the confirmation email all actually run.
+ *      the Resend notification and the confirmation email all actually run.
  *
  * Usage:
  *   bun run scripts/verify.ts shots
