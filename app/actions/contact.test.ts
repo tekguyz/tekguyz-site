@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { pending, sendMock, archiveMock } = vi.hoisted(() => ({
   pending: [] as Promise<unknown>[],
   sendMock: vi.fn(),
-  archiveMock: vi.fn(async () => {}),
+  archiveMock: vi.fn(async (_record: unknown) => {}),
 }));
 
 vi.mock('next/server', () => ({
@@ -111,7 +111,7 @@ describe('sendContactEmail — the email is the record', () => {
     await submit();
 
     expect(archiveMock).toHaveBeenCalledTimes(1);
-    const record = archiveMock.mock.calls[0]![0] as unknown as {
+    const record = archiveMock.mock.calls[0]![0] as {
       stage: string;
       email: string;
       payload: Record<string, string>;
