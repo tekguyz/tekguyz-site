@@ -9,8 +9,6 @@ paths:
 
 # Components, wayfinding and motion
 
-Moved out of `CLAUDE.md` on 2026-09-21 (Job 4). Text is unchanged.
-
 ## Wayfinding, marks and frames
 
 - **The four lamps mean *solution line*.** Mapping lives only in `config/solutions.ts`. Seam (2026-11-12): a lamp is a field, a dot or the footer stripe; text on a lamp is always ink; a lamp is never text on paper. No lamp ever fills a button — a button is always the opposite ground. No 5th accent. Never decorative bullets. The trust facts live only on `/contact` (removed from `closing-cta` 2026-11-12): muted, no colour.

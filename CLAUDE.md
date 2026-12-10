@@ -2,40 +2,25 @@
 
 ## What this is
 
-The tekguyz.com site — **live. `https://tekguyz.com` serves this build** until the tekguyz-web cutover. New site work goes to tekguyz-web.
-TEKGUYZ is a small, technical team that builds custom software systems, AI
-assistants, and automated workflows for operational businesses.
+The tekguyz.com site. `https://tekguyz.com` serves this build until the tekguyz-web cutover; new site work goes to tekguyz-web. TEKGUYZ builds custom software systems, AI assistants, and automated workflows that solve real problems for small and medium businesses (the source for that line is tekguyz-one brand/playbook.md § 1).
 
-**Work lands through a pull request, as in every other repo.** Branch, push the
-branch, open a PR against `master`, wait for CI. A branch push builds a Vercel
-**preview deployment** of the same project; `tekguyz.com` is untouched.
+Stack: Next.js 16 App Router · TypeScript · Tailwind v4 (CSS-first `@theme`) · Bun · Motion · React Hook Form + Zod · Resend · Gemini (model set in `lib/concierge/llm.ts`) · Upstash · Vercel. **Bookings use Cal.com** (`site.bookingUrl`, one source): never Calendly or another scheduler; a plain link, no embed. Package manager is **Bun**: `bun install` / `bun add`, keep `bun.lock` committed, never npm or pnpm.
 
-**Merging into `master` is the production deploy.** Every merge or push to
-`master` auto-deploys `tekguyz.com`. Once CI passes, merge your own PR with
-`gh pr merge <N> --squash --delete-branch`, as the global rules say. Never push
-straight to `master` unless the user asks for exactly that.
+## Commands
 
-**After any push, confirm it** — `git log origin/master`, or the Vercel
-`vercel ls`. A denied push is not a push that didn't happen.
-Measure it; never infer it from the command's output.
+`bun run build` (its `prebuild` runs `bun run test:unit` and the guards) · `bun run typecheck` · `bun run lint` · `bun run test:unit` · `bun run check:claude` · `bun run check:design` · `bun run check:media` · `bun run audit:mobile <phase>`.
 
-**Hosting topology is external state that drifts without touching the repo, so
-re-measure it and never cite a doc for it.**
+## Push is live
 
-Branch commands, preview behaviour, the CORS myth, the Vercel CLI and the
-visual-verification rules: `docs/agents/verification.md`.
+**Merging into `master` is the production deploy.** Every merge or push to `master` auto-deploys `tekguyz.com`; a branch push builds a Vercel **preview deployment** of the same project and leaves `tekguyz.com` untouched. Work lands through a PR against `master`, as the global rules on landing work say: once CI passes, merge your own PR with `gh pr merge <N> --squash --delete-branch`. Never push straight to `master` unless the user asks for exactly that.
 
-Stack: Next.js 16 App Router · TypeScript · Tailwind v4 (CSS-first `@theme`) ·
-Bun · Motion · React Hook Form + Zod · Resend · Gemini 3.6 Flash · Upstash ·
-Vercel. **Bookings use Cal.com** (`site.bookingUrl`, one source) — never Calendly
-or another scheduler; a plain link, no embed.
-Package manager is **Bun**. `bun install` / `bun add`. Keep `bun.lock`
-committed. Never npm or pnpm.
+**After any push, confirm it**: `git log origin/master`, or `vercel ls`. A denied push is not a push that didn't happen. Measure it; never infer it from the command's output.
+
+**Hosting topology is external state that drifts without touching the repo, so re-measure it and never cite a doc for it.** Branch commands, preview behaviour, the CORS myth, the Vercel CLI and the visual-verification rules: `docs/agents/verification.md`.
 
 ## Which skill, when
 
-Skills do not load themselves. Invoke the one that matches **before** starting,
-and say which one you're using.
+Skills do not load themselves. Invoke the one that matches **before** starting, and say which one you're using. In Claude Code, design work goes through `impeccable`.
 
 | Situation | Skill |
 | --- | --- |
@@ -47,45 +32,21 @@ and say which one you're using.
 | **Critiquing or polishing UI that already exists** — hierarchy, spacing, alignment, contrast, motion, empty and error states | `impeccable` — `/impeccable critique <file>` before finalizing, `/impeccable polish` after |
 | Reviewing React/Next performance, or Web Interface Guidelines compliance | `vercel-react-best-practices` · `web-design-guidelines` |
 
-**The user is not a designer and cannot brief you in design vocabulary. Do not
-ask them to.** Bring options they can react to.
+**The user is not a designer and cannot brief you in design vocabulary. Do not ask them to.** Bring options they can react to.
 
-**`impeccable` costs 165 KB to boot here** — invoke it for real UI work, never
-to answer a question. **Never let it write a root `DESIGN.md` here.** Reasons: `docs/agents/working-with-this-repo.md`.
+**`impeccable` costs 165 KB to boot here**: invoke it for real UI work, never to answer a question. **Never let it write a root `DESIGN.md` here.** Reasons: `docs/agents/working-with-this-repo.md`.
 
 ## Reading the docs — don't read them all
 
-**Default: read nothing from `docs/` and start work.** The rules below plus the
-code are enough for most tasks.
+**Default: read nothing from `docs/` and start work.** The rules below plus the code are enough for most tasks. Which doc answers which need: the table in `docs/agents/working-with-this-repo.md`.
 
-| Need | Read |
-| --- | --- |
-| **What is open right now** | `docs/KNOWN_GAPS.md` — open and deferred work, and what was permanently rejected |
-| An architecture decision | `docs/CANONICAL.md` (highest authority) |
-| **An exact token value** — a colour, a duration, an easing, a radius, the type scale, the density scale | **`docs/TOKENS.md`. Small, read it whole, and quote it freely — 48 tokens are asserted against `app/globals.css` on every `prebuild`, so it cannot be silently wrong.** |
-| **Why** a value is what it is, or a component's mechanism | `docs/DESIGN.md` §-by-§, not whole |
-| Page copy, or a route's title/description | `docs/COPY.md` — the relevant page only |
-| JSON-LD for a route | `docs/SEO.md` (small, fine to read whole) |
-| Writing new brand-voice copy | `docs/PLAYBOOK.md` |
-| **Why a rule below exists** — incidents and mechanisms | `docs/archive/HISTORY.md`, the section for that rule only |
-| Skills, and why the docs are split | `docs/agents/working-with-this-repo.md` |
-| Pushing, production checks, visual verification | `docs/agents/verification.md` |
+Authority: **CANONICAL > DESIGN > COPY > SEO.** The higher wins and the lower gets fixed; never silently pick one. `TOKENS.md` is DESIGN.md's measured half, not a new authority; **never copy a token value back into DESIGN.md.**
 
-Authority: **CANONICAL > DESIGN > COPY > SEO.** The higher wins and the lower
-gets fixed — never silently pick one. `TOKENS.md` is DESIGN.md's measured half,
-not a new authority; **never copy a token value back into DESIGN.md.** Visual
-ground truth is the approved Claude Design export — where it and DESIGN.md
-disagree the export wins, except for decisions made after it, which CANONICAL
-governs.
+**A doc is not a measurement.** Before telling the user the state of anything, check the code, the repo, or the API, not a doc, and not this file.
 
-**A doc is not a measurement.** Before telling the user the state of anything,
-check the code, the repo, or the API — not a doc, and not this file.
+## Path-scoped rules
 
-## Where the bulk rules now live
-
-Moved 2026-09-21 (Job 4). Each `.claude/rules/` file loads only when a file
-matching its `paths:` is read, so it costs nothing until it matters. **None is
-optional when you are in that part of the tree.**
+Each `.claude/rules/` file loads only when a file matching its `paths:` is read, so it costs nothing until it matters. **None is optional when you are in that part of the tree.**
 
 - `.claude/rules/cascade.md` — cascade & reconciliation; the mechanism *is* the rule
 - `.claude/rules/components.md` — accents, marks, `LiveFrame`, banned motion, content model
@@ -94,13 +55,10 @@ optional when you are in that part of the tree.**
 
 ## Hard rules
 
-These stay here because a path-scoped file does not load when they matter.
-Each of these cost a real bug to learn. The incident that produced one is in
-`docs/archive/HISTORY.md` — go read it there before deciding a rule doesn't
-apply to your case.
+These stay here because a path-scoped file does not load when they matter. Each of these cost a real bug to learn. The incident that produced one is in `docs/archive/HISTORY.md`: go read it there before deciding a rule doesn't apply to your case.
 
 - **Never invent metrics, statistics, timelines, client names, or prices.** Copy is final. `[NEEDS REAL DATA]` markers are never filled and never rendered.
-- **A copy gap gets flagged, never invented — but the user has since said: write the copy.** Draft it from `docs/PLAYBOOK.md`'s brand voice and **tell them what you added**. Reserve `[NEEDS COPY: <slot>]` for a slot you cannot fill without inventing a fact. Never ships as final.
+- **A copy gap gets flagged, never invented — but the user has since said: write the copy.** Draft it from the brand voice in tekguyz-one brand/playbook.md and **tell them what you added**. Reserve `[NEEDS COPY: <slot>]` for a slot you cannot fill without inventing a fact. Never ships as final.
 - **Candidates are transcribed, never regenerated**, and collision-checked against `docs/COPY.md`.
 - **A partially resolved finding is never summarised as resolved.** Every summary carries the qualifier, or the finding splits into two IDs.
 - **Secrets from env vars only, never inlined, never logged. Never construct a client with a secret at module scope** — `new Resend(undefined)` throws and broke the build. Build must pass with zero secrets present.
@@ -110,35 +68,26 @@ apply to your case.
 - **The concierge never states or estimates a price**, never commits to a timeline, and never prints a raw route path or internal label as visible text.
 - **A lead's record is the Resend email to the founder's inbox; nothing is sent to a CRM** (founder, 2026-11-28, #103). A failed email is still archived through `lib/lead-archive.ts`.
 - **No lamp ever fills a button** — a primary CTA is always the opposite ground (ink on paper, paper on ink). No 5th accent. Mapping lives only in `config/solutions.ts`.
-- **Banned motion:** parallax, gradient blobs, spinning shapes, marquees, particles, glassmorphism, cursor-followers, magnetic buttons, skeleton shimmer, smooth-scroll libraries. It rejects one aesthetic, not motion itself. Since Seam (2026-11-12): one moment per page, nothing else moves on its own.
+- **Banned motion:** parallax, gradient blobs, spinning shapes, marquees, particles, glassmorphism, cursor-followers, magnetic buttons, skeleton shimmer, smooth-scroll libraries. It rejects one aesthetic, not motion itself. Under Seam: one moment per page, nothing else moves on its own.
 - **`scripts/audit-mobile.ts` does not run under Bun, ever.** Use `bun run audit:mobile <phase>`.
 
-Mechanism, incident and full text for every rule above: the matching
-`.claude/rules/` file.
+Mechanism, incident and full text for every rule above: the matching `.claude/rules/` file.
 
-## Decided — do not reopen
-
-Full reasoning for each: `docs/KNOWN_GAPS.md` § Permanently rejected.
-
-- **A secondary link briefly overlapped by the concierge launcher is not a defect.** Primary-CTA overlap stays at 0, and that is the criterion.
-- **The concierge has no disclaimer strip.** "A starting sketch, not a quote." is deleted, not replaced.
-- **Modals and sheets are accepted.** The concierge sheet is `aria-modal` with a focus trap, and the nav drawer exists.
-- **No `--gap-group` density step.** `footer-dark.tsx` and `faq-accordion.tsx` are out of density scope for good. Requeue only on a new measurement.
-- **Footer location is "South Florida"** everywhere, in code and in `docs/COPY.md`.
-- **There is deliberately no STATUS file.** Open work is `docs/KNOWN_GAPS.md`, rules are here, dated history is `docs/archive/HISTORY.md`. One status file that did all three is what made the old one 971 lines. Do not create one.
+**Decided, do not reopen:** the list and the reasoning for each are in `docs/KNOWN_GAPS.md` § Permanently rejected. Never raise an item from it as a finding.
 
 ## Definition of done
 
 Acceptance criteria — not a checklist to narrate:
 
 - `bun run build` passes with zero type errors, and passes with **no secrets in the environment**.
-- Every touched route renders with both Seam grounds (ink and paper) and reads on each: a button is always the opposite ground, never a lamp. There is no dark mode and no theme toggle (Seam, 2026-11-12; `docs/TOKENS.md`).
+- Every touched route renders with both Seam grounds (ink and paper) and reads on each: a button is always the opposite ground, never a lamp. There is no dark mode and no theme toggle (`docs/TOKENS.md`).
 - Keyboard reaches every interactive element with a visible focus ring.
 - `prefers-reduced-motion` leaves no entrance, pulse, pin, or shimmer running, and hides nothing.
 - No hydration warnings.
 - Report what you did **not** finish. Never describe unfinished work as complete.
 
 ## Working notes
+
 - A decision only exists once it’s in `CLAUDE.md`, `docs/KNOWN_GAPS.md` or committed code. Chat is one `/clear` from gone.
 - Never assume a prior instruction landed — check `git status`, `git diff`, or read the file.
 - When an attached file path points into another project, that file is the scope. Don't go exploring the surrounding repo.
@@ -153,15 +102,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Issues and labels
-
-New work goes to GitHub Issues (`gh` CLI). Labels: `ready-for-agent`, `ready-for-human`, `bug`, `enhancement`, `documentation`, `accessibility`, `question`, `invalid`, `wontfix`, and one Model label per issue (`opus-medium`, `sonnet-high`…). How to pick it is in the global rules.
-
-Terms go in `CONTEXT.md` and decisions in `docs/adr/`, at the repo root, created lazily as they resolve.
-
 ## Status work
 
 - Run the global `status-sync` skill. Then run `bun run check:claude`, `bun run check:design` and `bun run check:media`. `check:media` warns instead of failing, so read its lines. A green exit code is not a pass.
 - If a guard reports doc drift, name it and run the `doc-audit` skill. Do not repair docs during a status sync.
 - Never open `docs/DESIGN.md` (about 39,700 tokens), `docs/COPY.md`, `docs/CANONICAL.md` or `docs/archive/*` for a status sync.
-- For what production serves, use the `vercel` CLI (`vercel ls --project tekguyz-site`, `vercel inspect https://tekguyz.com`). Never cite a doc for hosting or deploy state. Do not suggest the Vercel MCP plugin; it was removed 2026-08-28.
+- For what production serves, use the `vercel` CLI (`vercel ls --project tekguyz-site`, `vercel inspect https://tekguyz.com`). Never cite a doc for hosting or deploy state. Do not suggest the Vercel MCP plugin.
