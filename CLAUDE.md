@@ -2,18 +2,17 @@
 
 ## What this is
 
-The tekguyz.com rebuild — **live. `https://tekguyz.com` serves this build.**
+The tekguyz.com site — **live. `https://tekguyz.com` serves this build** until the tekguyz-web cutover. New site work goes to tekguyz-web.
 TEKGUYZ is a small, technical team that builds custom software systems, AI
 assistants, and automated workflows for operational businesses.
 
-**Work lands through a pull request, as in every other repo** — the global
-rules' *Landing the work* section applies here unchanged. Branch, push the
+**Work lands through a pull request, as in every other repo.** Branch, push the
 branch, open a PR against `master`, wait for CI. A branch push builds a Vercel
 **preview deployment** of the same project; `tekguyz.com` is untouched.
 
 **Merging into `master` is the production deploy.** Every merge or push to
-`master` auto-deploys `tekguyz.com`. The user approves each merge in chat;
-once they have, merge with `gh pr merge <N> --merge --delete-branch`. Never push
+`master` auto-deploys `tekguyz.com`. Once CI passes, merge your own PR with
+`gh pr merge <N> --squash --delete-branch`, as the global rules say. Never push
 straight to `master` unless the user asks for exactly that.
 
 **After any push, confirm it** — `git log origin/master`, or the Vercel
@@ -52,8 +51,7 @@ and say which one you're using.
 ask them to.** Bring options they can react to.
 
 **`impeccable` costs 165 KB to boot here** — invoke it for real UI work, never
-to answer a question. **Never let it write a `PRODUCT.md` or a root
-`DESIGN.md` here.** Reasons: `docs/agents/working-with-this-repo.md`.
+to answer a question. **Never let it write a root `DESIGN.md` here.** Reasons: `docs/agents/working-with-this-repo.md`.
 
 ## Reading the docs — don't read them all
 
