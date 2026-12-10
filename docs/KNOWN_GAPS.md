@@ -104,8 +104,7 @@ scroll reveals (arguably correct) · `lockup-master.svg` wordmark is still a
 
 ## Permanently rejected — never re-list
 
-Decided 2026-08-12 unless dated otherwise. The one-line rules are in
-`CLAUDE.md`; the full reasoning is here.
+Decided 2026-08-12 unless dated otherwise. `CLAUDE.md` points here; this list and its reasoning are the one copy.
 
 - **Transient launcher overlap of a secondary link is not a defect.** The 44
   pairs above 25% coverage are closed, unfixed, by decision. Primary-CTA overlaps
@@ -130,6 +129,8 @@ Decided 2026-08-12 unless dated otherwise. The one-line rules are in
   information.** The padding half shipped: `--pad-card` is used by
   `project-card.tsx`, `fold-board.tsx` and `contact-form.tsx`, and
   `--pad-container` keeps its one consumer, `testimonial.tsx`.
+- **Footer location is "South Florida"** everywhere, in code and in `docs/COPY.md`.
+- **There is deliberately no STATUS file.** Open work is this file, rules are in `CLAUDE.md`, dated history is `docs/archive/HISTORY.md`. One status file that did all three is what made the old one 971 lines. Do not create one.
 - **GBP Services is not a website task** and never was.
 - **Seeding the GBP Q&A is not possible** (rejected 2026-08-22). Google shut the
   API on 2025-11-03. See PLAYBOOK §14 item 4.

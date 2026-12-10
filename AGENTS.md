@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read `CLAUDE.md` first. It holds this repo's rules for every agent, not only Claude. The global rules every repo shares are in `CLAUDE.md` of the claude-config repo (`github.com/tekguyz/claude-config`).
+Read `CLAUDE.md` first. It holds this repo's rules for every agent, not only Claude. The global rules every repo shares are in `global/CLAUDE.md` of the claude-config repo (`github.com/tekguyz/claude-config`).
 
 ## Rules that apply to you
 
@@ -15,4 +15,4 @@ Each issue has one label that says how hard it is: `opus-*` means use your stron
 
 ## What only Claude Code has
 
-Skills (`.claude/skills/`), hooks and Claude's memory notes are Claude Code features. You do not need them and should not look for them. The rules they carry are written in `CLAUDE.md`.
+Skills (`.claude/skills/`), hooks and Claude's memory notes are Claude Code features. You do not need them and should not look for them. The rules they carry are written in `CLAUDE.md` and the global rules.

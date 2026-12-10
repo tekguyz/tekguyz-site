@@ -1,8 +1,25 @@
 # Working with this repo — skills, docs and design vocabulary
 
-Moved out of `CLAUDE.md` on 2026-09-21 (Job 4). Text is unchanged. Read it when
-you are choosing a skill, or when you want to know why the doc split is what it
-is. The skill table itself stays in `CLAUDE.md`.
+Read it when you are choosing a skill or a doc, or when you want to know why the doc split is what it is. The skill table itself stays in `CLAUDE.md`.
+
+## Which doc, for which need
+
+Default: read nothing from `docs/` and start work. When a task does need a doc, read only the one for that need.
+
+| Need | Read |
+| --- | --- |
+| **What is open right now** | `docs/KNOWN_GAPS.md` — open and deferred work, and what was permanently rejected |
+| An architecture decision | `docs/CANONICAL.md` (highest authority) |
+| **An exact token value** — a colour, a duration, an easing, a radius, the type scale, the density scale | **`docs/TOKENS.md`. Small, read it whole, and quote it freely — 48 tokens are asserted against `app/globals.css` on every `prebuild`, so it cannot be silently wrong.** |
+| **Why** a value is what it is, or a component's mechanism | `docs/DESIGN.md` §-by-§, not whole |
+| Page copy, or a route's title/description | `docs/COPY.md` — the relevant page only |
+| JSON-LD for a route | `docs/SEO.md` (small, fine to read whole) |
+| Writing new brand-voice copy | tekguyz-one brand/playbook.md (this repo's `docs/PLAYBOOK.md` is retired and says so) |
+| **Why a rule exists** — incidents and mechanisms | `docs/archive/HISTORY.md`, the section for that rule only |
+| Skills, and why the docs are split | this file |
+| Pushing, production checks, visual verification | `docs/agents/verification.md` |
+
+Authority: **CANONICAL > DESIGN > COPY > SEO.** The higher wins and the lower gets fixed — never silently pick one.
 
 ## Which skill, when — the reasons behind the table
 
@@ -11,7 +28,7 @@ Skills do not load themselves. Invoke the one that matches **before** starting, 
 
 **`impeccable` costs 165 KB to boot here, and that is behaviour, not a bug.** Its `scripts/context.mjs` loader searches `docs/`, finds `docs/DESIGN.md`, and prints the whole file — roughly 42,000 tokens before it does any work. That is correct for a skill whose job is honouring an incumbent visual world, and this project has one. **So invoke it for real UI work, never to answer a question.**
 
-Two things it did **not** do, and one it must never do. It did not write `docs/DESIGN.md` — that is v2.6 of this project's own system and predates the skill; impeccable only finds it. It does not need `PRODUCT.md`: its `init` flow wants to write one at the repo root, but `CANONICAL.md`, `COPY.md` and `PLAYBOOK.md` already hold product truth, and a fifth authority is exactly what the authority order exists to prevent. **Never let it write a `PRODUCT.md` or a root `DESIGN.md` here** — its DESIGN.md format carries token values in YAML frontmatter, which would put a second copy of every number outside `TOKENS.md` and outside the `check:design` guard. Its narrow commands (`critique`, `polish`, `audit`, `layout`, `typeset`, `colorize`) read the CSS and components directly and run without either file.
+One thing it did **not** do, and one it must never do. It did not write `docs/DESIGN.md` — that is v2.6 of this project's own system and predates the skill; impeccable only finds it. The root `PRODUCT.md` is there on purpose, so it stops guessing at the product. **Never let it write a root `DESIGN.md` here** — its DESIGN.md format carries token values in YAML frontmatter, which would put a second copy of every number outside `TOKENS.md` and outside the `check:design` guard. Its narrow commands (`critique`, `polish`, `audit`, `layout`, `typeset`, `colorize`) read the CSS and components directly.
 
 **The user is not a designer and cannot brief you in design vocabulary. Do not ask them to.** Bring options they can react to; that is what `brainstorming` and a rendered comparison are for. Asking the user to describe what they want in jargon they don't have is how this project ended up with one motion idea and a spec nobody designed.
 

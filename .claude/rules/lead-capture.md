@@ -10,9 +10,7 @@ paths:
 
 # Lead capture
 
-Moved out of `CLAUDE.md` on 2026-09-21 (Job 4). Text is unchanged. The
-never-do and secrets bullets in this section are ALSO stated in `CLAUDE.md`,
-on purpose — a path-scoped file does not load when it matters.
+The never-do and secrets bullets in this section are ALSO stated in `CLAUDE.md`, on purpose — a path-scoped file does not load when it matters.
 
 - **The honeypot is `hp_confirm`, never `website`** (a real form field — the collision silently dropped leads), and never `.max(0)` (that makes the silent-accept path unreachable and tells bots they were caught).
 - **Optional fields are not unvalidated.** Blank is fine; a filled value is checked. Rules live in `lib/validation.ts`, shared by the client and server schemas so they cannot drift. **Test-covered** — `lib/validation.test.ts`, `bun run test:unit` (125 cases across 8 files, ~2s), and **wired into `prebuild` on 2026-08-12, so a broken rule fails the build.**
