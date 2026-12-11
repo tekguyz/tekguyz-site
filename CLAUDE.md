@@ -12,7 +12,7 @@ Stack: Next.js 16 App Router · TypeScript · Tailwind v4 (CSS-first `@theme`) �
 
 ## Push is live
 
-**Merging into `master` is the production deploy.** Every merge or push to `master` auto-deploys `tekguyz.com`; a branch push builds a Vercel **preview deployment** of the same project and leaves `tekguyz.com` untouched. Work lands through a PR against `master`, as the global rules on landing work say: once CI passes, merge your own PR with `gh pr merge <N> --squash --delete-branch`. Never push straight to `master` unless the user asks for exactly that.
+**Merging into `master` is the production deploy.** Every merge or push to `master` auto-deploys `tekguyz.com`; a branch push builds a Vercel **preview deployment** of the same project and leaves `tekguyz.com` untouched. Work lands through a PR against `master`. Never push straight to `master` unless the user asks for exactly that.
 
 **After any push, confirm it**: `git log origin/master`, or `vercel ls`. A denied push is not a push that didn't happen. Measure it; never infer it from the command's output.
 
@@ -20,7 +20,7 @@ Stack: Next.js 16 App Router · TypeScript · Tailwind v4 (CSS-first `@theme`) �
 
 ## Which skill, when
 
-Skills do not load themselves. Invoke the one that matches **before** starting, and say which one you're using. In Claude Code, design work goes through `impeccable`.
+Skills do not load themselves. Invoke the one that matches **before** starting, and say which one you're using.
 
 | Situation | Skill |
 | --- | --- |
@@ -66,7 +66,7 @@ These stay here because a path-scoped file does not load when they matter. Each 
 - **One shared lead-capture action (`app/actions/contact.ts`)**, used by both the form and the concierge with a different `source`. Never a second implementation.
 - **Never add `physical_address` or the `social_*` fields to the contact form.**
 - **The concierge never states or estimates a price**, never commits to a timeline, and never prints a raw route path or internal label as visible text.
-- **A lead's record is the Resend email to the founder's inbox; nothing is sent to a CRM** (founder, 2026-11-28, #103). A failed email is still archived through `lib/lead-archive.ts`.
+- **A lead's record is the Resend email to the founder's inbox; nothing is sent to a CRM**. A failed email is still archived through `lib/lead-archive.ts`.
 - **No lamp ever fills a button** — a primary CTA is always the opposite ground (ink on paper, paper on ink). No 5th accent. Mapping lives only in `config/solutions.ts`.
 - **Banned motion:** parallax, gradient blobs, spinning shapes, marquees, particles, glassmorphism, cursor-followers, magnetic buttons, skeleton shimmer, smooth-scroll libraries. It rejects one aesthetic, not motion itself. Under Seam: one moment per page, nothing else moves on its own.
 - **`scripts/audit-mobile.ts` does not run under Bun, ever.** Use `bun run audit:mobile <phase>`.
