@@ -1,3 +1,5 @@
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 # AGENTS.md
 
 Read `CLAUDE.md` first. It holds this repo's rules for every agent, not only Claude. The global rules every repo shares are in `global/CLAUDE.md` of the claude-config repo (`github.com/tekguyz/claude-config`).

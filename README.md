@@ -1,7 +1,9 @@
 <p align="center"><img src="docs/banner.svg" alt="TEKGUYZ" width="100%"></p>
 
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 <p align="center">
-  <img alt="status" src="https://img.shields.io/badge/status-live-3b6fe0?labelColor=111111">
+  <img alt="status" src="https://img.shields.io/badge/status-retired-888888?labelColor=111111">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-7c6fe0?labelColor=111111">
   <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-v4-f2a93c?labelColor=111111">
   <img alt="tests" src="https://img.shields.io/badge/tests-vitest-2fa679?labelColor=111111">

@@ -1,3 +1,5 @@
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 # TEKGUYZ Token Reference
 
 **This file is enforced.** `bun run check:design` runs on every `prebuild` and asserts that every `--token: value;` printed below matches `app/globals.css`. A mismatch **fails the build** and names the token and both values.

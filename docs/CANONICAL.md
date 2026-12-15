@@ -1,3 +1,5 @@
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 # TEKGUYZ Website Rebuild — CANONICAL BRIEF
 
 **Status: current. Supersedes and replaces all five earlier files.** Delete these — they contain stale or withdrawn decisions:
