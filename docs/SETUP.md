@@ -1,3 +1,5 @@
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 # Setup, layout and gotchas
 
 Moved out of the root `README.md` on 2026-09-29, unchanged. The README is now the short front door.

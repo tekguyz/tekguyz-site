@@ -1,3 +1,5 @@
+> **Retired. Not a source.** This repo is the old tekguyz.com site, replaced by [tekguyz/tekguyz-web](https://github.com/tekguyz/tekguyz-web) on 2026-12-13. It no longer serves tekguyz.com, and a push here deploys nothing. Its words, design and rules were rejected for the new site: do not copy from this repo. The facts live in tekguyz/tekguyz-one `brand/`; the site lives in tekguyz-web.
+
 # TEKGUYZ Design System v2.6
 
 > **Seam replaces §1 (colour), §2 (type), §3 (shape) and §7 (dark mode)** as of 2026-11-12. The look is now "Seam" from `tekguyz-one/brand/design/`: two grounds (ink and paper) on every page, four lamps, square corners, Archivo / Atkinson Hyperlegible Next / Red Hat Mono, no theme toggle. Spec: `docs/superpowers/specs/2026-11-12-seam-reskin.md`. Values: `docs/TOKENS.md`. Where this file disagrees with Seam on those four sections, Seam wins; the rest of this file still holds the reasons for mechanisms.
